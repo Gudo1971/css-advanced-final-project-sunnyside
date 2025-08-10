@@ -1,0 +1,344 @@
+/* ----------------------------
+Custom properties
+---------------------------- */
+:root {
+  /* Primary Colors */
+  --clr-primary-red: hsl(7, 99%, 70%);
+  --clr-primary-yellow: hsl(51, 100%, 49%);
+  --clr-primary-black: hsl(0,0%,5%);
+  --clr-green-167-40: hsl(167, 40%, 24%);
+  --clr-blue-198: hsl(198, 62%, 26%);
+  --clr-green-167: hsl(167, 34%, 41%);
+  --clr-blue-200: hsl(200, 100%, 62%);
+
+
+  /* Neutral Colors */
+  --clr-neutral-grey-950: hsl(212, 27%, 19%);
+  --clr-neutral-grey-600: hsl(213, 9%, 39%);
+  --clr-neutral-grey-550: hsl(232, 10%, 55%);
+  --clr-neutral-grey-400: hsl(210, 4%, 67%);
+  --clr-neutral-white: hsl(0, 100%, 100%);
+
+  /* Typography */
+  --font-body: "Barlow", sans-serif;
+  --font-heading: "Fraunces", serif;
+  --font-link: "Fraunces", serif;
+
+  --fs-body: 1.125rem;
+  --fw-barlow: 600;
+  --fw-fraunces-bold: 700;
+  --fw-fraunces-black: 900;
+
+  --lh-body: 1.5;
+  --lh-heading: 1.2;
+}
+
+/* ----------------------------
+Base Styles
+---------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+header * {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+main, .hero, .hero h1 {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-barlow);
+  line-height: var(--lh-body);
+  color: var(--clr-neutral-grey-950);
+  background-color: var(--clr-neutral-white);
+  margin: 0;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-fraunces-bold);
+  line-height: var(--lh-heading);
+}
+
+/* ----------------------------
+Layout: Mobile First
+---------------------------- */
+
+header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* verdeelt titel en hamburger */
+  padding: 1.5rem 1.5rem 0 1.5rem;
+  background-color: var(--clr-blue-200);
+  color: white;
+  width: 100%;
+  position: relative;
+
+}
+header h4{
+    margin-bottom: 1rem;
+}
+header ul{
+    display: flex;
+    list-style: none;
+    padding: 0;
+    gap: 1rem;
+}
+header a{
+    text-decoration: none;
+    color: var(--clr-neutral-white);
+}
+.contact-link{
+    display: inline-block;
+    border: 1px spolid var(--clr-neutral-white);
+    background-color: var(--clr-neutral-white);
+    color:var(--clr-neutral-grey-400);
+    padding: 0.6rem;
+    border-radius: 30px;  
+}
+.nav-links {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: var(--clr-blue-200);
+  padding: 1rem;
+  text-align: center;
+}
+
+.hamburger {
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  color: var(--clr-neutral-white);
+  margin-right:0;
+  margin-left: auto;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Toon menu als checkbox is aangevinkt */
+.menu-toggle:checked + .hamburger + nav .nav-links {
+  display: flex;
+}
+
+.hero {
+  position:relative;
+  overflow: visible;
+  background-color: var(--clr-blue-200);
+  color: var(--clr-neutral-white);
+  text-align: center;  
+}
+.hero img{
+  display: block;
+  width:100%;
+  height: auto;
+}
+.hero h1 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-fraunces-black);
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  padding:3rem 1rem 0 1rem;
+}
+.hero .arrow-down{
+  width: 40px;
+  display: block;
+  margin: 1rem auto;
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.text-Block {
+  max-width: 350px;  /* vaste breedte van tekstblok */
+  margin: 3rem auto; /* ruimte boven/onder + horizontaal centreren */
+  text-align: center;
+}
+
+ 
+
+.text-Block a{
+  text-decoration: none;
+  font-family:var(--font-link);
+  font-weight: var(--fw-fraunces-black);
+  color: var(--clr--primary-black);
+}
+ 
+.Services, .stand-Out {
+  display: block; 
+}
+
+.img-Block img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.text-Block {
+  padding-left: 0; 
+}
+.text-Block a{
+  padding-top:2rem;
+}
+
+
+
+.services-Row{
+ 
+  text-align: center;
+}
+.services-Row img {/* laat de img mee groeien met de container*/
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.services-Row h3{
+    padding:2rem 0;
+}
+.services-Row p{
+    padding: 2rem 0 ;
+}
+.services-Row article:nth-child(1) {
+  background-color: hsl(166,45%,69%);
+}
+
+.services-Row article:nth-child(2) {
+  background-color: hsl(197,99%,68%);
+}
+.Client-Testimonials{
+    color: var(--clr-neutral-grey-400);
+    text-align: center;
+}
+.Client-Testimonials h2{
+    padding: 3rem 0;
+}
+.Client-Testimonials p{
+    padding: 3rem 0;
+    
+}
+.Client-Testimonials h4 {
+    font-family: var(--font-link);
+    font-weight: var(--fw-fraunces-black);
+    color: var(--clr-primary-black);
+    font-size: 1.2rem;
+    padding-bottom: 1rem;
+}
+.Client-Testimonials span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding-bottom: 4rem;
+}
+.Client-Testimonials img{
+    border-radius: 50%;
+    display: block;
+    margin:2rem auto;
+}
+.img-galery img{/* laat de img mee groeien met de container*/
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.img-galery :first-child{
+  margin-top:1rem;
+}
+footer{
+  background-color:var(--clr-green-167);
+  text-align: center;
+}
+footer h2{
+  padding:4rem 0;
+  color:var(--clr-green-167-40);
+}
+footer a{
+  text-decoration: none;
+  color: var(--clr-green-167-40);
+}
+.Footer-nav {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 2rem;
+  padding-top: 3rem;
+}
+.social-links{
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  padding-top: 3rem;
+  padding-bottom: 6rem;
+}
+@media (min-width: 1440px) {
+  .Services, .stand-Out {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  }
+
+  .Services .img-Block {
+  order: 1; /* image links */
+  }
+  .Services .text-Block {
+  order: 2; /* tekst rechts */
+  padding-left: 3rem; 
+  }
+
+  .stand-Out .img-Block {
+  order: 2; /* image rechts */
+  }
+  .stand-Out .text-Block {
+  order: 1; /* tekst links */
+  padding-left: 3rem;
+  }
+
+  .img-Block img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  }
+  /* services naast elkaar  */
+  .services-Row {
+  display: flex;
+}
+
+.services-Row .service {
+  flex: 1;
+  box-sizing: border-box; /*zorgt er voor dat padding en border binnen de opgegeven breedte vallen.*/
+}
+
+.services-Row .service img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.text-Block {
+text-align: left;
+ } 
+
+
+.Client-Testimonials{
+  
+  text-align:center;
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+  
+}
+
+
+
+
